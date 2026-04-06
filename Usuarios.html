@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenUp</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" integrity="sha384-CfCrinSRH2IR6a4e6fy2q6ioOX7O6Mtm1L9vRvFZ1trBncWmMePhzvafv7oIcWiW" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+    <!-- fondo -->
+    <body style="background-color: #0e3322; min-height: 100vh; color: white;">
+
+      <!-- barra de navegación -->
+
+<nav class="navbar bg-dark border-bottom border-body" data-bs-theme="dark"></nav>
+<nav class="navbar navbar-expand-lg" style="background-color: #050505; border-top: 2px solid #00ff88; border-bottom: 2px solid #00ff88;">
+    <div class="container">
+      
+
+
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold me-4" href="#" style="font-size: 1.5rem;">
+        <span style="color:#0d6efd;">Green</span><span style="color:#00ff88;">Up</span>
+    </a>
+
+    <!-- Menú alineado a la izquierda -->
+
+    <div class="d-flex align-items-center flex-grow-1">
+        <ul class="navbar-nav d-flex flex-row gap-4" style="font-size: 1.05rem;">
+        <li class="nav-item">
+            <a class="nav-link text-white" href="index.html">Inicio</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link active" href="Usuarios.html" style="color: #0d6efd;">Usuarios</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-white" href="Reportes.html">Reportes</a>
+        </li>
+        </ul>
+    </div>
+
+    <!-- Buscador + botón admin -->
+    <div class="d-flex align-items-center gap-3">
+        <form class="d-flex" role="search">
+        <input 
+            class="form-control me-2" 
+            type="search" 
+            placeholder="Buscar..." 
+            aria-label="Buscar"
+            style="background-color: #111; border: 1px solid #00ff88; color: white; border-radius: 20px;"
+        >
+        <button 
+        class="btn" 
+        type="submit"
+        style="border: 1px solid #00ff88; color: #00ff88; border-radius: 20px;"
+        >
+        Buscar
+        </button>
+        </form>
+
+    <a 
+        href="#" 
+        class="btn fw-semibold"
+        style="background-color:#00ff88; color:#000; border-radius:20px; padding:6px 18px;"
+    >
+        Admin
+    </a>
+    </div>
+
+    
+
+</div>
+</nav>
+<div class="container py-4">
+    <div class="text-center mb-4">
+      <h1 class="fw-bold">Gestión de Usuarios</h1>
+      <p class="text-light">Administración del sistema GreenUp</p>
+    </div>
+
+<div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="card bg-success text-dark h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title">Usuarios Totales</h5>
+            <h2 class="fw-bold">1,284</h2>
+            <p class="card-text">Total de usuarios registrados en la plataforma.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card bg-success text-dark h-100">
+          <div class="card-body text-center">
+            <h5 class="card-title">Nuevos Registros</h5>
+            <h2 class="fw-bold">46</h2>
+            <p class="card-text">Nuevas cuentas creadas esta semana.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container py-4">
+      <h1 class="text-center fw-bold">Usuarios Registrados</h1>
+      <p class="text-center">Panel de administración de usuarios</p>
+
+  <table class="table table-dark table-hover table-bordered border-success align-middle">
+      <thead class="table-success">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Rol</th>
+            <th>Estado</th>
+            <th>Último acceso</th>
+            <th>Acciones</th>
+            </tr>
+      </thead>
+
+<tbody>
+
+      <tr>
+            <td>1</td>
+            <td>Ana Gómez</td>
+            <td>ana.gomez@gmail.com</td>
+            <td>Ciudadana</td>
+            <td><span class="badge bg-success">Activo</span></td>
+            <td>Hoy - 6:22 PM</td>
+            <td>
+          <button class="btn btn-sm btn-primary">Editar</button>
+          <button class="btn btn-sm btn-danger"
+          data-bs-toggle="modal"
+          data-bs-target="#modalVer"
+          onclick="mostrarUsuario('Ana Gómez','ana.gomez@gmail.com')">
+          Ver
+          </button>
+            </td>
+      </tr>
+
+      <tr>
+            <td>2</td>
+            <td>Carlos Pérez</td>
+            <td>carlos.perez@hotmail.com</td>
+            <td>Ciudadano</td>
+            <td><span class="badge bg-success">Activo</span></td>
+            <td>Hoy - 5:45 PM</td>
+            <td>
+          <button class="btn btn-sm btn-primary">Editar</button>
+          <button class="btn btn-sm btn-danger"
+          data-bs-toggle="modal"
+          data-bs-target="#modalVer"
+          onclick="mostrarUsuario('Carlos Pérez','carlos.perez@hotmail.com')">
+          Ver
+          </button>
+            </td>
+      </tr>
+
+      <tr>
+            <td>3</td>
+            <td>María Rodríguez</td>
+            <td>maria.rodriguez@hotmail.com</td>
+            <td>Ciudadana</td>
+            <td><span class="badge bg-danger">Inactivo</span></td>
+            <td>Ayer - 3:12 PM</td>
+            <td>
+          <button class="btn btn-sm btn-primary">Editar</button>
+          <button class="btn btn-sm btn-danger"
+          data-bs-toggle="modal"
+          data-bs-target="#modalVer"
+          onclick="mostrarUsuario('María Rodríguez','maria.rodriguez@hotmail.com')">
+          Ver
+          </button> 
+            </td>
+      </tr>
+
+      <tr>
+            <td>4</td>
+            <td>Jorge Martínez</td>
+            <td>jorge.martinez@hotmail.com</td>
+            <td>Ciudadano</td>
+            <td><span class="badge bg-success">Activo</span></td>
+            <td>Hoy - 2:30 PM</td>
+            <td>
+          <button class="btn btn-sm btn-primary">Editar</button>
+          <button class="btn btn-sm btn-danger"
+          data-bs-toggle="modal"
+          data-bs-target="#modalVer"
+          onclick="mostrarUsuario('Jorge Martínez','jorge.martinez@hotmail.com')">
+          Ver
+          </button>
+            </td>
+      </tr>
+
+<tr>
+<td>5</td>
+<td>Laura Sánchez</td>
+<td>laura.sanchez@gmail.com</td>
+<td>Ciudadana</td>
+<td><span class="badge bg-success">Activo</span></td> 
+<td>Hoy - 1:15 PM</td>
+<td> 
+<button class="btn btn-sm btn-primary">Editar</button>
+<button class="btn btn-sm btn-danger"
+data-bs-toggle="modal"
+data-bs-target="#modalVer"
+onclick="mostrarUsuario('Laura Sánchez','laura.sanchez@gmail.com')">
+Ver
+</button>
+          </td>
+    </tr>
+
+    <tr>
+          <td>6</td>
+          <td>Diego López</td>
+          <td>diego.lopez@gmail.com</td>
+          <td>Ciudadano</td>
+          <td><span class="badge bg-success">Activo</span></td>
+          <td>Hoy - 12:45 PM</td>
+          <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger"
+          data-bs-toggle="modal"
+          data-bs-target="#modalVer"
+          onclick="mostrarUsuario('Diego López','diego.lopez@gmail.com')">
+            Ver
+        </butto>
+          </td>
+    </tr>
+
+      <tr>
+          <td>7</td>
+          <td>Isabella Torres</td>
+          <td>isabella.torres@gmail.com</td>
+          <td>Ciudadana</td>
+          <td><span class="badge bg-danger">Inactivo</span></td>
+          <td>Ayer - 4:30 PM</td>
+          <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger"
+          data-bs-toggle="modal"
+          data-bs-target="#modalVer"
+          onclick="mostrarUsuario('Isabella Torres','isabella.torres@gmail.com')">
+            Ver
+          </button>
+  </td>
+  </tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="modalVer" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Información del Usuario</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p id="nombreUsuario"></p>
+        <p id="correoUsuario"></p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+function mostrarUsuario(nombre, correo) {
+  document.getElementById("nombreUsuario").innerText = "Usuario: " + nombre;
+  document.getElementById("correoUsuario").innerText = "Correo: " + correo;
+}
+</script>
+
+<div class="container py-4">
+    <div class="text-center mb-4">
+      <h1 class="fw-bold">Puntos Ecologicos Registrados</h1>
+      <p class="text-light">Lista de puntos ecológicos registrados en el sistema</p>
+    </div>
+
+  <table class="table table-dark table-hover table-bordered border-success align-middle">
+  <thead class="table-success">
+    <tr>
+      <th>ID</th>
+      <th>Nombre del CEO</th>
+      <th>Correo del CEO</th>
+      <th>Nombre de la recicladora</th>
+      <th>Dirección</th>
+      <th>Ciudad</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <tr>
+      <td>1</td>
+      <td>Andrés Castillo</td>
+      <td>andres.castillo@gmail.com</td>
+      <td>EcoVida SAS</td>
+      <td>Calle 16 #12-45</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-success">Activo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Andrés Castillo','andres.castillo@gmail.com','EcoVida SAS','Calle 16 #12-45, Valledupar','Activo','900123456-7','15 de marzo de 2024','22 de marzo de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>2</td>
+      <td>Valentina Rojas</td>
+      <td>valentina.rojas@hotmail.com</td>
+      <td>Recicla Verde</td>
+      <td>Carrera 9 #18-22</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-success">Activo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Valentina Rojas','valentina.rojas@hotmail.com','Recicla Verde','Carrera 9 #18-22, Valledupar','Activo','901456782-3','10 de enero de 2024','18 de enero de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>3</td>
+      <td>Sebastián Herrera</td>
+      <td>sebastian.herrera@gmail.com</td>
+      <td>Planeta Limpio</td>
+      <td>Calle 20 #7-30</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-danger">Inactivo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Sebastián Herrera','sebastian.herrera@gmail.com','Planeta Limpio','Calle 20 #7-30, Valledupar','Inactivo','800987654-1','5 de febrero de 2024','12 de febrero de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>4</td>
+      <td>Camila Duarte</td>
+      <td>camila.duarte@hotmail.com</td>
+      <td>BioRecicla</td>
+      <td>Carrera 4 #15-60</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-success">Activo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Camila Duarte','camila.duarte@hotmail.com','BioRecicla','Carrera 4 #15-60, Valledupar','Activo','901852741-9','20 de abril de 2024','28 de abril de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>5</td>
+      <td>Juan Esteban Torres</td>
+      <td>juan.torres@gmail.com</td>
+      <td>EcoFuturo</td>
+      <td>Calle 25 #10-18</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-success">Activo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Juan Esteban Torres','juan.torres@gmail.com','EcoFuturo','Calle 25 #10-18, Valledupar','Activo','902345678-2','2 de mayo de 2024','10 de mayo de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>6</td>
+      <td>Daniela Pineda</td>
+      <td>daniela.pineda@hotmail.com</td>
+      <td>VerdeVida</td>
+      <td>Carrera 12 #22-40</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-danger">Inactivo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Daniela Pineda','daniela.pineda@hotmail.com','VerdeVida','Carrera 12 #22-40, Valledupar','Inactivo','903456789-5','12 de marzo de 2024','18 de marzo de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>7</td>
+      <td>Felipe Navarro</td>
+      <td>felipe.navarro@gmail.com</td>
+      <td>Reciclarte</td>
+      <td>Calle 8 #14-55</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-success">Activo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Felipe Navarro','felipe.navarro@gmail.com','Reciclarte','Calle 8 #14-55, Valledupar','Activo','904567891-0','8 de junio de 2024','15 de junio de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>8</td>
+      <td>Paula Mendoza</td>
+      <td>paula.mendoza@hotmail.com</td>
+      <td>EcoPlaneta</td>
+      <td>Carrera 6 #19-33</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-success">Activo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Paula Mendoza','paula.mendoza@hotmail.com','EcoPlaneta','Carrera 6 #19-33, Valledupar','Activo','905678912-4','1 de julio de 2024','9 de julio de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>9</td>
+      <td>Ruth Abello</td>
+      <td>ruth.abello@gmail.com</td>
+      <td>EcoRaíces</td>
+      <td>Calle 14 #9-21</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-success">Activo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Ruth Abello','ruth.abello@gmail.com','EcoRaíces','Calle 14 #9-21, Valledupar','Activo','906789123-6','12 de agosto de 2024','20 de agosto de 2024')">Ver</button>
+      </td>
+    </tr>
+
+    <tr>
+      <td>10</td>
+      <td>Juan Velásquez</td>
+      <td>juan.velasquez@hotmail.com</td>
+      <td>Recicla Norte</td>
+      <td>Carrera 7 #11-38</td>
+      <td>Valledupar</td>
+      <td><span class="badge bg-success">Activo</span></td>
+      <td>
+        <button class="btn btn-sm btn-primary">Editar</button>
+        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#modalVerPunto"
+        onclick="mostrarPunto('Juan Velásquez','juan.velasquez@hotmail.com','Recicla Norte','Carrera 7 #11-38, Valledupar','Activo','907891234-8','5 de septiembre de 2024','12 de septiembre de 2024')">Ver</button>
+      </td>
+    </tr>
+
+  </tbody>
+</table>
+
+<div class="modal fade" id="modalVerPunto" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content text-dark">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Información del Punto Ecológico</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body">
+        <p id="textoPunto"></p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+function mostrarPunto(dueno, correo, recicladora, direccion, estado, nit, fechaRegistro, fechaActivacion) {
+  document.getElementById("textoPunto").innerText =
+    "La recicladora " + recicladora + ", ubicada en " + direccion + ", tiene como dueña a " + dueno +
+    ", cuyo correo de contacto es " + correo + ". Esta empresa se encuentra identificada con el NIT/RUT " + nit +
+    " y actualmente su estado es " + estado + ". El perfil fue creado el " + fechaRegistro +
+    " y su activación se realizó el " + fechaActivacion +
+    ", consolidándose como un punto ecológico activo en Valledupar.";
+}
+</script>
+<div class="d-flex gap-3 mt-4">
+
+  <a href="usuarios_activos.pdf" class="btn btn-success" download>
+  📥 Descargar usuarios activos
+</a>
+
+  <a href="puntos_ecologicos_activos.pdf" class="btn btn-primary" download>
+    📥 Descargar puntos ecológicos activos
+  </a>
+</div>
+
+
+</body>
+</html>
+
